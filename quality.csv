@@ -1,0 +1,5 @@
+metric,count
+raw,1015000
+invalid,5000
+duplicates,10000
+clean,1000000

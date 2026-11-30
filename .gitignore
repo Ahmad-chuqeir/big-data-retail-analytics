@@ -1,0 +1,6 @@
+data/
+spark_results/
+reference_results/
+__pycache__/
+.venv/
+spark-warehouse/
