@@ -2,6 +2,19 @@
 
 A portfolio learning project for a Data Science master's student at HTW Dresden. This is a new AI-assisted practice project, not a university submission or a production system. All transactions are synthetic and reproducible; no real customer data is included.
 
+## Explore the work
+
+| Project | Question | Tools |
+| --- | --- | --- |
+| [Retail ETL](#objective) | How can we validate revenue reports across two implementations? | PySpark, Parquet, SQLite |
+| [Demand forecasting](forecasting/) | Which baseline gives the smallest next-day error? | Python, SQL window functions |
+
+### Forecasting results
+
+On **84 rolling test days**, the four-week weekday average reduced mean absolute error from **15.02 to 5.49 units** compared with yesterday’s sales. The previous week's same-day forecast scored 7.52. The benchmark uses its own synthetic daily series with a weekly pattern, independent of the Spark transactions.
+
+[Method and tests](forecasting/) · [SQL](forecasting/forecast.sql) · [Daily predictions](forecasting/predictions.csv)
+
 ## Objective
 
 Build an ETL pipeline to process one million valid sales transactions, remove duplicates and invalid records, store cleaned data in Parquet, and produce SQL reports by month, region and product category.
@@ -77,6 +90,10 @@ The included CSV reports and charts were generated from the full-size dataset us
 - `*_revenue.png` — included reference charts
 - `requirements.txt` — Python dependencies
 
-## Next steps
+## Further experiments
 
-Reproduce the Spark results locally, inspect partitions and query plans, then experiment with different partition counts and dataset sizes. Document your own runs and explain the transformations before presenting the project in an interview.
+Compare Spark query plans across partition counts and measure runtime on a fixed dataset. For forecasting, introduce a sudden demand shift and measure how quickly each method adapts.
+
+## Related projects
+
+[Time-series analysis with synthetic spheroid data](https://github.com/Ahmad-chuqeir/tumor-spheroid-relapse-demo) · [Numerical methods in MATLAB](https://github.com/Ahmad-chuqeir/numerical-ode-solvers-matlab)
